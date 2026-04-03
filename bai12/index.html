@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album hình ảnh sống mãi với thời gian</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 0.5rem;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover .image-overlay {
+            opacity: 1;
+        }
+        .card-img-top {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+        .jumbotron {
+            background-color: #f8f9fa;
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-camera me-2" viewBox="0 0 16 16">
+                    <path d="M15 12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.172a3 3 0 0 0 2.12-.879l.83-.828A1 1 0 0 1 6.827 3h2.344a1 1 0 0 1 .707.293l.828.828A3 3 0 0 0 12.828 5H14a1 1 0 0 1 1 1v6zM2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4H2z"/>
+                    <path d="M8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm0 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 6.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z"/>
+                </svg>
+                <strong>Thư Viện Kỷ Niệm</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarHeader">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Bộ sưu tập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Jumbotron / Hero Section -->
+        <section class="py-5 text-center container jumbotron mt-4 shadow-sm bg-white">
+            <div class="row py-lg-5">
+                <div class="col-lg-8 col-md-10 mx-auto">
+                    <h1 class="fw-light mb-4">Album hình ảnh sống mãi với thời gian</h1>
+                    <p class="lead text-muted mb-4">Bộ sưu tập những khoảnh khắc đẹp nhất được lưu giữ cẩn thận. Hình ảnh dạng lưới responsive tự động điều chỉnh theo kích thước màn hình thiết bị.</p>
+                    <p>
+                        <a href="#" class="btn btn-primary my-2 px-4 shadow-sm">Tải ảnh mới</a>
+                        <a href="#" class="btn btn-outline-secondary my-2 px-4 shadow-sm">Xem slideshow</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid System for Album -->
+        <div class="album py-5">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                    
+                    <!-- Item 1 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo1.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 1">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Bình Minh Trên Biển</h5>
+                                <p class="card-text text-muted text-center">Một ngày nắng đẹp tuyệt vời ở vùng biển vắng.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">9 phút trước</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo2.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 2">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Chuyến Đi Đáng Nhớ</h5>
+                                <p class="card-text text-muted text-center">Khoảnh khắc đáng nhớ cùng những người bạn.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">1 giờ trước</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo3.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 3">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Khung Cảnh Bình Yên</h5>
+                                <p class="card-text text-muted text-center">Nơi tìm lại sự bình yên trong tâm hồn sau ngày dài.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">Hôm qua</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo4.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 4">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Hoàng Hôn Rực Rỡ</h5>
+                                <p class="card-text text-muted text-center">Ánh đèn buông xuống nơi góc phố nhộn nhịp.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">2 ngày trước</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo5.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 5">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Những Nụ Cười</h5>
+                                <p class="card-text text-muted text-center">Lưu giữ từng ánh mắt, từng nụ cười của ai kia.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">1 tuần trước</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="col col-md-4 col-sm-6">
+                        <div class="card h-100">
+                            <div class="image-container">
+                                <img src="images/photo6.jpg" class="card-img-top img-fluid" alt="Kỷ niệm 6">
+                                <div class="image-overlay">
+                                    <h4 class="mb-0">Xem chi tiết</h4>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title text-center">Buổi Sáng Trong Lành</h5>
+                                <p class="card-text text-muted text-center">Hít thở không khí tươi mới và bắt đầu một ngày tuyệt vời.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Xem</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary">Sửa</button>
+                                    </div>
+                                    <small class="text-muted">1 tuần trước</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-muted py-5 bg-dark text-white text-center mt-5">
+        <div class="container">
+            <p class="float-end mb-1">
+                <a href="#" class="text-white text-decoration-none border-bottom">Lên đầu trang</a>
+            </p>
+            <p class="mb-1">&copy; 2026 Thư Viện Kỷ Niệm. Album hình ảnh sống mãi với thời gian.</p>
+            <p class="mb-0">Thiết kế với <a href="https://getbootstrap.com/" class="text-white">Bootstrap Template</a>.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
